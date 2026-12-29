@@ -39,11 +39,19 @@ export default function RecipeDetailPage({
         }
       } catch (err) {
         if (active) {
+          const isUnavailable =
+            err.code === 'permission-denied' ||
+            err.code === 'not-found' ||
+            err.message === '레시피를 찾을 수 없습니다.' ||
+            err.message === '조회 권한이 없습니다.'
+
           setResult({
             id,
             uid,
             recipe: null,
-            error: err.message
+            error: isUnavailable
+              ? ''
+              : err.message || '알 수 없는 오류가 발생했습니다.'
           })
         }
       }
@@ -118,7 +126,7 @@ export default function RecipeDetailPage({
       ) : !recipe ? (
         <EmptyState
           title="레시피를 찾을 수 없습니다."
-          message="레시피 목록에서 다시 선택해 주세요."
+          message="삭제되었거나 접근 권한이 없는 레시피입니다. 목록에서 다시 선택해 주세요."
         />
       ) : (
         <>
