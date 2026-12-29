@@ -1,0 +1,723 @@
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  &>div {
+    flex: 1 1 0;
+    padding: 32px;
+
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+.site-header {
+  text-align: left;
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #fce7f3;
+}
+
+.site-nav {
+  display: flex;
+  gap: 20px;
+  align-self: flex-end;
+  margin-top: 20px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: #f9a8d4;
+}
+
+.site-logo {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.site-nav a:hover {
+  color: #9D174D;
+}
+
+@media (max-width: 60px) {
+  .site-header {
+    align-items: center;
+    padding: 15px 10px;
+  }
+
+  .site-logo {
+    font-size: 24px;
+  }
+
+  .site-nav {
+    align-self: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* ===== 메인 홈카페 화면 ===== */
+
+#center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 65vh;
+  padding: 60px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  background: linear-gradient(135deg,
+      #FFF9FC,
+      #FCE7F3);
+  animation: cafeFadeIn 0.8s ease-out;
+}
+
+/* 커피 아이콘 */
+
+#center .hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(219, 39, 119, 0.12);
+}
+
+/* 메인 제목 */
+
+#center h1 {
+  margin: 0 0 16px;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #9D174D;
+}
+
+/* 소개 문구 */
+
+#center p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #795566;
+}
+
+/* 레시피 버튼 */
+
+.recipe-button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  background-color: #DB2777;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.2);
+  transition: background-color 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+/* 버튼 hover 효과 */
+
+.recipe-button:hover {
+  background-color: #9D174D;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(219, 39, 119, 0.25);
+}
+
+/* 키보드 접근성 */
+
+.recipe-button:focus-visible {
+  outline: 3px solid #9D174D;
+  outline-offset: 4px;
+}
+
+/* 메인 화면 등장 애니메이션 */
+
+@keyframes cafeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 메인 화면 모바일 반응형 */
+
+@media (max-width: 600px) {
+  #center {
+    min-height: 60vh;
+    padding: 40px 15px;
+    gap: 20px;
+  }
+
+  #center .hero {
+    width: 130px;
+    height: 130px;
+  }
+
+  #center h1 {
+    font-size: 32px;
+  }
+
+  #center p {
+    font-size: 15px;
+  }
+
+  .recipe-button {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}
+
+/* 움직임 최소화 설정 존중 */
+
+@media (prefers-reduced-motion: reduce) {
+  #center {
+    animation: none;
+  }
+
+  .recipe-button {
+    transition: none;
+  }
+
+  .recipe-button:hover {
+    transform: none;
+  }
+}
+
+/* ===== 공통 페이지 디자인 ===== */
+
+.page {
+  min-height: 60vh;
+  padding: 40px 20px;
+  background-color: #FFF9FC;
+  text-align: center;
+  box-sizing: border-box;
+  animation: cafeFadeIn 0.5s ease-out;
+}
+
+.page h1 {
+  color: #9D174D;
+  font-size: 32px;
+}
+
+.page p {
+  color: #795566;
+  line-height: 1.8;
+}
+
+.page a {
+  color: #DB2777;
+}
+
+.recipe-card {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 24px;
+  border: 1px solid #FBCFE8;
+  border-radius: 20px;
+  background-color: #FFFFFF;
+  box-shadow: 0 5px 15px rgba(219, 39, 119, 0.1);
+}
+
+.recipe-button,
+.page .recipe-button {
+  display: inline-block;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.site-footer {
+  padding: 20px;
+  background-color: #FCE7F3;
+  color: #9D174D;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 25px 15px;
+  }
+
+  .page h1 {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}
+
+/* ===== 재사용 컴포넌트 디자인 ===== */
+
+.page-title {
+  margin-bottom: 25px;
+}
+
+.page-title h1 {
+  color: #9D174D;
+}
+
+.recipe-emoji {
+  font-size: 60px;
+  margin-bottom: 12px;
+}
+
+.recipe-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.status-box {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  border: 1px solid #FBCFE8;
+  border-radius: 16px;
+  background-color: #FFFFFF;
+  text-align: center;
+}
+
+.error-message,
+.field-error {
+  color: #B91C1C;
+}
+
+.error-message p {
+  color: #B91C1C;
+}
+
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto;
+  border: 4px solid #FCE7F3;
+  border-top-color: #DB2777;
+  border-radius: 50%;
+  animation: cafeSpin 0.8s linear infinite;
+}
+
+@keyframes cafeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.form-field label {
+  color: #9D174D;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #F9A8D4;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  color: #333333;
+  font: inherit;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid #DB2777;
+  outline-offset: 2px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.field-error {
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+}
+
+
+/* =================================
+   Jinsoon Cafe - 공통 폼 디자인
+================================= */
+
+.recipe-form {
+  width: 100%;
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 28px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #fbcfe8;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(219, 39, 119, 0.08);
+  text-align: left;
+}
+
+.recipe-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.recipe-form .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.recipe-form label {
+  color: #9d174d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.recipe-form input,
+.recipe-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #f9a8d4;
+  border-radius: 12px;
+  background: #fff7fb;
+  color: #374151;
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.recipe-form textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.recipe-form input:focus,
+.recipe-form textarea:focus {
+  outline: 2px solid #db2777;
+  outline-offset: 2px;
+  border-color: #db2777;
+  box-shadow: 0 0 0 4px rgba(219, 39, 119, 0.1);
+}
+
+.recipe-form input[aria-invalid="true"],
+.recipe-form textarea[aria-invalid="true"] {
+  border-color: #dc2626;
+  background: #fff1f2;
+}
+
+.recipe-form .field-error,
+.recipe-form .form-error {
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.recipe-form .recipe-button {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 30px;
+  background: #db2777;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.recipe-form .recipe-button:hover:not(:disabled) {
+  background: #9d174d;
+  transform: translateY(-2px);
+}
+
+.recipe-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.recipe-form input:disabled,
+.recipe-form textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* 공통 상태 화면 */
+
+.status-box {
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid #fbcfe8;
+  border-radius: 16px;
+  background: #fff7fb;
+  color: #9d174d;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.status-box.error-message {
+  background: #fff1f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 14px;
+  border: 4px solid #fbcfe8;
+  border-top-color: #db2777;
+  border-radius: 50%;
+  animation: cafe-spin 0.8s linear infinite;
+}
+
+@keyframes cafe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 모바일 반응형 디자인 */
+
+@media (max-width: 600px) {
+  .recipe-form {
+    margin: 20px auto;
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .recipe-form input,
+  .recipe-form textarea {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .status-box {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+
+  .recipe-form input,
+  .recipe-form textarea,
+  .recipe-form .recipe-button {
+    transition: none;
+  }
+
+  .recipe-form .recipe-button:hover {
+    transform: none;
+  }
+}
