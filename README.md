@@ -214,3 +214,23 @@ Firebase를 연결하여 실제 데이터를 등록하고
 ---
 
 © 2026 Jinsoon Cafe | Developed by 배진순
+
+---
+
+## 🔗 최종 제출 링크
+
+### GitHub 소스 코드
+
+- https://github.com/jinsoon41088-coder/jinsoon-cafe
+
+### Vercel 배포 웹사이트
+
+- https://jinsoon-cafe.vercel.app
+
+### 서비스 이용 안내
+
+Jinsoon Cafe는 React와 Firebase를 기반으로 제작한 홈카페 레시피 기록 웹서비스입니다.
+
+사용자는 별도의 회원가입 없이 Firebase 익명 인증을 통해 자신의 레시피를 등록, 조회, 수정, 삭제 할 수 있습니다.
+
+다른 브라우저나 기기에서는 새로운 익명 사용자로 접속할 수 있으므로 기존 레시피가 표시되지 않을 수도 있습니다.
